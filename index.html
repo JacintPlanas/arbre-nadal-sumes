@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Arbre de Nadal de sumes</title>
-<meta name="claude:search" content="Joc interactiu de matemàtiques nadalenc en una sola pantalla: un arbre de Nadal fet de caselles on cada número és la suma dels dos que té just a sota. L'alumnat omple les caselles buides, demana pistes i comprova si l'arbre és correcte. Té cinc reptes amb personatges nadalencs (floc de neu, ninot de neu, tió, ren i estel), de només sumar fins a plantejar una equació amb x, guanya estrelles i pot triar la mida de l'arbre i el tipus de nombres. També conegut com a piràmide de sumes o Christmas tree addition puzzle.">
+<meta name="claude:search" content="Joc interactiu de matemàtiques nadalenc en una sola pantalla: un arbre de Nadal fet de caselles on cada número és la suma dels dos que té just a sota. L'alumnat omple les caselles buides, demana pistes i comprova si l'arbre és correcte. Té cinc reptes amb personatges nadalencs (floc de neu, ninot de neu, tió, ren i estel), de només sumar fins a plantejar una equació amb x, guanya estrelles, pot competir en un rànquing de partida amb àlies i pot triar la mida de l'arbre i el tipus de nombres. També conegut com a piràmide de sumes o Christmas tree addition puzzle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@ h1,h2,h3{font-family:Grandstander,Nunito,system-ui,sans-serif;line-height:1.05;m
 button,input{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -39,7 +40,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 .bar{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(12px,2vw) 4px;width:100%;max-width:1400px;margin:0 auto}
 .bar h1{font-size:clamp(22px,3.4vw,34px);font-weight:800;color:#fff}
-.bar-r{display:flex;align-items:center;gap:8px;flex:none}
+.bar-r{display:flex;align-items:center;gap:6px;flex:none}
 .pill{display:inline-flex;align-items:center;gap:5px;background:#fff3cf;border:2px solid #f2c14e;border-radius:999px;padding:3px 12px 3px 7px;font-weight:900;font-size:17px;color:#6b4200;white-space:nowrap}
 .pill svg{width:20px;height:20px;color:#f5ad00}
 .tbtn{min-height:40px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:800;font-size:15px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
@@ -51,6 +52,7 @@ button{cursor:pointer}
   <h1>Arbre <span class="nw">de Nadal </span>de sumes</h1>
   <div class="bar-r">
     <span class="pill" title="Estrelles guanyades en aquest dispositiu"><svg aria-hidden="true"><use href="#istar"/></svg><b id="total-n">0</b><span class="vh"> estrelles</span></span>
+    <button type="button" class="tbtn" id="rank-btn" hidden aria-label="Rànquing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 16v5M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span id="rank-lbl">Rànquing</span></button>
     <button type="button" class="tbtn" id="teach-btn" aria-label="Per al docent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><span>Docent</span></button>
   </div>
 </header>
@@ -81,10 +83,17 @@ input.c::placeholder{color:#b06a00;opacity:1;font-style:italic}
 .halo{opacity:.6}
 .won .halo{animation:glow 1.4s ease-in-out infinite}
 @keyframes glow{50%{opacity:1}}
-.msg{--mh:58px;flex:none;height:var(--mh);overflow:auto;width:100%;max-width:700px;margin:4px auto 0;border-radius:14px;padding:6px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.35;background:rgba(255,255,255,.12);color:#fff}
+.msg{--mh:66px;flex:none;height:var(--mh);overflow:auto;width:100%;max-width:700px;margin:4px auto 0;border-radius:14px;padding:6px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.35;background:rgba(255,255,255,.12);color:#fff}
 .msg[data-k=ok]{background:#e3f6ea;color:var(--pin)}.msg[data-k=err]{background:#ffe7e7;color:var(--pin)}.msg[data-k=hint]{background:#fff2c9;color:var(--pin)}
 .msg svg{width:22px;height:22px;flex:none}
-@media (max-width:640px){.msg{--mh:80px;font-size:14px}}
+@media (max-width:640px){.msg{--mh:86px;font-size:14px}}
+.msg[data-k=tip]{background:var(--panel);color:var(--pin);justify-content:center;gap:14px;padding:5px 16px}
+.tipmini{display:grid;gap:3px;justify-items:center;flex:none}
+.tipmini div{display:flex;gap:3px}
+.tipmini span{width:30px;height:23px;border-radius:6px;display:grid;place-items:center;font:900 14px/1 Nunito,sans-serif;background:#fff;border:2px solid var(--line);color:var(--pin)}
+.tipmini .t{background:#ffe39a;border-color:#efbb3f;color:#7a1424}
+.tiptx p{margin:0;font-size:14px;line-height:1.3;font-weight:600}
+.tiptx b{font-weight:900}
 .acts{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:8px}
 .btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:8px}
 .btn svg{width:20px;height:20px;flex:none}
@@ -105,6 +114,7 @@ input.c::placeholder{color:#b06a00;opacity:1;font-style:italic}
       </div>
     </div>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <template id="tip-t"><div class="tipmini" aria-hidden="true"><div><span class="t">7</span></div><div><span>3</span><span>4</span></div></div><div class="tiptx"><p><b>Cap amunt, suma:</b> 3 + 4 = 7.</p><p><b>Cap avall, resta:</b> 7 − 3 = 4.</p><p>Les caselles grogues són pistes i no es poden canviar.</p></div></template>
     <div class="acts">
       <button type="button" class="btn sec" id="pick-btn" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i2"/></svg>Repte</button>
       <button type="button" class="btn pri" id="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comprova</button>
@@ -213,6 +223,41 @@ body.pick-open .pickwrap{display:grid}
 .win .acts .sec{border:2px solid var(--line);box-shadow:none}
 .win .link{background:none;border:0;color:var(--muted);font-weight:800;text-decoration:underline;margin-top:10px;min-height:40px}
 .teach h2{font-size:22px;font-weight:800;margin-right:auto}
+.wrank{margin:0 0 12px!important;background:#e4f3ea;border-radius:12px;padding:8px 12px;color:var(--pin)!important}
+.wrank.e{background:#ffe7e7}
+.tcode{font-size:13px!important;font-weight:600!important;margin-top:8px!important}
+.lead{margin:8px 0 0;color:var(--muted);font-size:15px}
+.bigcode{display:block;width:100%;margin-top:12px;min-height:64px;border-radius:16px;border:3px solid var(--line);background:#fff;color:var(--pin);text-align:center;font:900 34px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color-scheme:light}
+.bigcode:focus{border-color:#d9a400;outline:none}
+.alias{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.alias span{width:100%;font-size:14px;color:var(--muted);font-weight:700}
+.alias b{font:800 22px/1.1 Grandstander,Nunito,sans-serif;color:var(--pine);margin-right:auto}
+.board{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;max-height:min(50vh,420px);overflow:auto;align-content:start}
+.board li{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+.board li.me{border-color:var(--pine);background:#e4f3ea}
+.board li.empty{display:block;text-align:center;color:var(--muted);font-weight:700}
+.pos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#f1e7da;color:var(--pin)}
+.pos.m1{background:#ffc53d}.pos.m2{background:#d5dbe3}.pos.m3{background:#e3a56b}
+.nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr{font-size:13px;color:var(--muted);font-weight:700}
+.pt{font:900 18px/1 Nunito,sans-serif;color:var(--pin)}
+.note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.rank .acts{margin-top:6px}
+.gh2{background:transparent;color:var(--pin);border:2px solid var(--line)}
+.part{border-top:2px solid var(--line);margin-top:16px;padding-top:12px}
+.part h3{font-size:19px;font-weight:800}
+.proj{position:fixed;inset:0;z-index:60;background:var(--bg);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4vw;align-items:center;padding:4vh 5vw}
+.proj[hidden]{display:none}
+.proj-l p{margin:0;font-size:clamp(18px,2.2vw,28px);color:#ffe9e2}
+.proj-l .big{display:block;font:900 clamp(64px,11vw,150px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#fff;margin:1vh 0 2vh}
+.proj-l .how{margin-top:3vh}
+.proj-r{background:var(--panel);color:var(--pin);border-radius:24px;padding:3vh 2vw;max-height:92vh;display:flex;flex-direction:column;min-height:0}
+.proj-r h2{font-size:clamp(26px,3vw,40px);font-weight:800}
+.proj .board{max-height:none;flex:1;min-height:0}
+.board.big li{font-size:clamp(16px,1.8vw,24px);padding:1vh 1vw}
+.board.big .pt{font-size:clamp(18px,2vw,28px)}
+.proj>.x{position:absolute;top:16px;right:16px}
+@media (max-width:760px){.proj{grid-template-columns:1fr;align-content:start;overflow:auto}}
 .teach p{margin:10px 0 0;color:var(--muted);font-size:15px}
 .code{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .code code{font:800 18px/1 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:2px dashed #d9a400;border-radius:10px;padding:10px 12px;color:var(--pin)}
@@ -230,6 +275,8 @@ body.pick-open .pickwrap{display:grid}
     <div class="stars" id="win-stars" role="img"><svg><use href="#istar"/></svg><svg><use href="#istar"/></svg><svg><use href="#istar"/></svg></div>
     <p id="win-p"></p>
     <dl class="stats" id="stats"></dl>
+    <p class="wrank" id="win-rank" hidden></p>
+    <p class="tcode" id="win-code"></p>
     <div class="acts">
       <button type="button" class="btn pri" id="up">Següent repte</button>
       <button type="button" class="btn sec" id="again">Un altre arbre</button>
@@ -247,8 +294,56 @@ body.pick-open .pickwrap{display:grid}
     <div class="err" id="codeerr" role="status"></div>
     <p>Les estrelles es guarden en aquest navegador. Si els ordinadors són compartits, les pots posar a zero.</p>
     <div class="code"><button type="button" class="mini-btn o" id="reset">Esborra les estrelles d'aquest dispositiu</button></div>
+    <div class="part">
+      <h3>Partida de classe amb rànquing</h3>
+      <p id="part-off">El rànquing compartit no està activat. Per activar-lo, cal enganxar l'adreça del full de Google a la línia RANKING_URL de l'index.html i fer servir la pàgina publicada a GitHub.</p>
+      <div id="part-on" hidden>
+        <p>Crea una partida i projecta-la: l'alumnat hi entra amb el codi des del botó Rànquing. Accepta punts durant 4 hores.</p>
+        <div class="code"><input id="part-name" placeholder="Nom (opcional), ex.: 1r A" maxlength="40" aria-label="Nom de la partida" autocomplete="off"><button type="button" class="mini-btn" id="part-new">Crea una partida</button></div>
+        <div class="code"><input id="part-code" placeholder="Codi d'una partida" maxlength="5" aria-label="Codi d'una partida per projectar" autocomplete="off" spellcheck="false"><button type="button" class="mini-btn o" id="part-show">Projecta el rànquing</button></div>
+        <div class="err" id="part-err" role="status"></div>
+      </div>
+    </div>
     <p class="cred">Activitat inspirada en els <i>Christmas Tree Addition Puzzles</i> de Sarah Carter (<a href="https://mathequalslove.net" target="_blank" rel="noopener">mathequalslove.net</a>). Els arbres es generen a l'atzar i sempre tenen una única solució.</p>
   </div>
+</div>
+
+<div class="ov" id="join" hidden>
+  <div class="card sheet" role="dialog" aria-modal="true" aria-labelledby="join-h" tabindex="-1">
+    <div class="ctl-top"><h2 id="join-h">Entra a la partida</h2><button type="button" class="x" id="join-x" aria-label="Tanca">×</button></div>
+    <p class="lead">Escriu el codi que el teu docent ha posat a la pissarra.</p>
+    <input id="join-code" class="bigcode" maxlength="5" placeholder="·····" aria-label="Codi de la partida" autocomplete="off" spellcheck="false" autocapitalize="characters">
+    <div class="alias"><span>El teu àlies secret per al rànquing</span><b id="join-alias"></b><button type="button" class="mini-btn o" id="join-re">Un altre</button></div>
+    <div class="err" id="join-err" role="status"></div>
+    <button type="button" class="btn pri go" id="join-go">Entra a la partida</button>
+  </div>
+</div>
+
+<div class="ov" id="rank" hidden>
+  <div class="card sheet rank" role="dialog" aria-modal="true" aria-labelledby="rank-h" tabindex="-1">
+    <div class="ctl-top"><h2 id="rank-h">Rànquing</h2><button type="button" class="x" id="rank-x" aria-label="Tanca">×</button></div>
+    <p class="lead" id="rank-sub"></p>
+    <ol class="board" id="board"></ol>
+    <p class="note">Punts de cada arbre = estrelles × repte (de 1 a 5) × pisos. Com més difícil, més punts!</p>
+    <div class="err" id="rank-err" role="status"></div>
+    <div class="acts"><button type="button" class="btn sec" id="rank-up">Actualitza</button><button type="button" class="btn gh2" id="leave">Surt de la partida</button></div>
+  </div>
+</div>
+
+<div class="proj" id="proj" hidden role="dialog" aria-modal="true" aria-labelledby="proj-h">
+  <div class="proj-l">
+    <p>Codi de la partida</p>
+    <b class="big" id="proj-code"></b>
+    <p id="proj-name"></p>
+    <p class="how">Obre l'arbre, toca <b>Rànquing</b> i escriu aquest codi.</p>
+    <p id="proj-time"></p>
+  </div>
+  <div class="proj-r">
+    <h2 id="proj-h">Rànquing</h2>
+    <ol class="board big" id="proj-board"></ol>
+    <div class="err" id="proj-err" role="status"></div>
+  </div>
+  <button type="button" class="x" id="proj-x" aria-label="Tanca la projecció">×</button>
 </div>
 
 <script>
@@ -299,10 +394,15 @@ function generate(level,n,rk,seed){
 
 // ---------- Interfície ----------
 const $=s=>document.getElementById(s);
+// ===== RÀNQUING COMPARTIT =====
+// Enganxa aquí l'adreça de l'aplicació web d'Apps Script (acaba en /exec).
+// Si la deixes buida, la pàgina funciona igual però sense rànquing.
+const RANKING_URL='';
+const NOMS=['Ren','Tió','Follet','Ninot','Estel','Pingüí','Mussol','Esquirol','Avet','Torró','Pastoret','Estrella','Campana','Neula','Guineu','Llebre','Marmota','Galeta'];
+const ADJS=['Valent','Veloç','Feliç','Brillant','Alegre','Àgil','Genial','Elegant','Enorme','Eficaç','Audaç','Constant','Potent','Lluent','Gegant'];
 const tree=$('tree'),rowsEl=$('rows'),svg=$('deco'),msgEl=$('msg'),box=$('box');
 const KEY='arbre-sumes-nadal-v1',COLK='arbre-sumes-nadal-col-v1';
 const RK_NAME={P:"De l'1 al 5",M:"De l'1 al 9",G:'Del 10 al 25',E:'Enters',D:'Decimals'};
-const TIP="Cada casella és la suma de les dues de sota (3 + 4 = 7). Cap avall, resta (7 − 3 = 4). Les caselles grogues són pistes.";
 let P=null,cellsEl=[],order=[],hints=0,checks=0,acc=0,t0=Date.now(),won=false,counted=false,CW=56,CH=42,lastKey='';
 let col={};try{col=JSON.parse(localStorage.getItem(COLK)||'{}')||{}}catch(e){col={}}
 const saveCol=()=>{try{localStorage.setItem(COLK,JSON.stringify(col))}catch(e){}};
@@ -423,9 +523,8 @@ function draw(){
 // ---------- Missatges ----------
 const ICON={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d8a4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   err:'<svg viewBox="0 0 24 24" fill="none" stroke="#c81e1e" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17v.5"/><circle cx="12" cy="12" r="10" stroke-width="2.4"/></svg>',
-  hint:'<svg viewBox="0 0 24 24" fill="none" stroke="#b77f00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
-  tip:'<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#istar" color="#ffc53d"/></svg>'};
-function say(text,kind){if(!text){text=TIP;kind='tip'}
+  hint:'<svg viewBox="0 0 24 24" fill="none" stroke="#b77f00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>'};
+function say(text,kind){if(!text){msgEl.dataset.k='tip';msgEl.textContent='';msgEl.appendChild($('tip-t').content.cloneNode(true));return}
   msgEl.dataset.k=kind;msgEl.innerHTML=ICON[kind]||'';const sp=document.createElement('span');sp.textContent=text;msgEl.appendChild(sp)}
 
 // ---------- Comprovació ----------
@@ -446,20 +545,24 @@ function check(){
 }
 let lastFocus=null;
 function openOv(id){lastFocus=document.activeElement;$(id).hidden=false;$(id).querySelector('[role=dialog]').focus({preventScroll:true})}
-function closeOv(id){$(id).hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+function closeOv(id){$(id).hidden=true;if(id==='rank')clearInterval(rankTimer);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 function showWin(fresh){
   won=true;if(fresh){acc=elapsed();t0=Date.now()}
   for(const c of order)cellsEl[c].classList.add('ok');
   tree.classList.add('won');$('check').classList.remove('ready');
   const st=starsFor(),name=LVB(P.level).dataset.name;
-  if(fresh&&!counted){const c=cget(P.level);col[P.level]={t:c.t+1,s:c.s+st};counted=true;saveCol()}
+  winRank('');
+  if(fresh&&!counted){const c=cget(P.level);col[P.level]={t:c.t+1,s:c.s+st};counted=true;saveCol();
+    if(RANKING_URL&&party){pending.push({p:party.code,pid:party.pid,alias:party.alias,tree:code(),stars:st,secs:Math.round(acc/1000),hints,checks});savePending();winRank('Enviant la puntuació a la partida…');flush()}
+    else if(RANKING_URL)winRank('Entra a una partida des del botó Rànquing per sumar punts amb la teva classe.')}
   renderCol();
   $('win-i').querySelector('use').setAttribute('href','#i'+P.level);
   [...$('win-stars').children].forEach((x,i)=>x.classList.toggle('on',i<st));
   $('win-stars').setAttribute('aria-label',`${st} de 3 estrelles`);
   $('win-p').textContent=`Has superat el repte ${name} (${$('sz').children[P.n-4].dataset.name}, ${RK_NAME[P.rk].toLowerCase()}). ${STAR_MSG[st]}`;
   const secs=Math.round(acc/1000),tm=secs>=60?`${Math.floor(secs/60)} min ${secs%60} s`:`${secs} s`;
-  const items=[['Temps',tm],['Pistes',String(hints)],['Comprovacions',String(checks)],['Codi',code()]];
+  const items=[['Punts',String(st*P.level*P.n)],['Temps',tm],['Pistes',String(hints)],['Comprovacions',String(checks)]];
+  $('win-code').textContent="Codi de l'arbre: "+code();
   const dl=$('stats');dl.textContent='';
   for(const[k,v]of items){const d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;d.append(dt,dd);dl.appendChild(d)}
   say(`Arbre completat amb ${st} ${plural(st,'estrella','estrelles')}! Tria un altre repte o fes un arbre nou.`,'ok');
@@ -510,7 +613,9 @@ rowsEl.addEventListener('input',e=>{
   const el=e.target;if(!el.matches('input.c'))return;
   const clean=el.value.replace(/[^0-9,.\-−]/g,'');if(clean!==el.value)el.value=clean;
   el.dataset.len=lenOf(el.value);el.classList.remove('bad','ok');
-  if(el.classList.contains('ht')||el.placeholder)clearMarks();
+  const mk=msgEl.dataset.k;
+  if(el.classList.contains('ht')||el.placeholder){clearMarks();if(mk==='hint')say('')}
+  else if(mk==='err'||mk==='ok'||(mk==='hint'&&!rowsEl.querySelector('.ht')))say('');
   if(won){won=false;tree.classList.remove('won');for(const c of order)cellsEl[c].classList.remove('ok');say('')}
   updateReady();save();
 });
@@ -536,7 +641,9 @@ $('look').addEventListener('click',()=>closeOv('win'));
 $('teach-btn').addEventListener('click',()=>openOv('teach'));
 $('teach-x').addEventListener('click',()=>closeOv('teach'));
 for(const id of ['win','teach'])$(id).addEventListener('click',e=>{if(e.target===e.currentTarget)closeOv(id)});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('win').hidden)closeOv('win');else if(!$('teach').hidden)closeOv('teach');else closePick()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if(!$('proj').hidden)closeProj();else for(const id of ['win','rank','join','teach'])if(!$(id).hidden){closeOv(id);return}
+  if($('win').hidden&&$('rank').hidden&&$('join').hidden&&$('teach').hidden&&$('proj').hidden)closePick()});
 let clearTimer=null;
 $('clear').addEventListener('click',e=>{const b=e.currentTarget;
   if(!clearTimer){b.textContent='Segur?';clearTimer=setTimeout(()=>{b.textContent='Esborra';clearTimer=null},3000);return}
@@ -552,6 +659,99 @@ let resetT=null;const RESET_TXT="Esborra les estrelles d'aquest dispositiu";
 $('reset').addEventListener('click',e=>{const b=e.currentTarget;
   if(!resetT){b.textContent='Segur? Torna a clicar';resetT=setTimeout(()=>{b.textContent=RESET_TXT;resetT=null},3000);return}
   clearTimeout(resetT);resetT=null;b.textContent=RESET_TXT;col={};saveCol();renderCol()});
+
+// ---------- Rànquing: partides ----------
+const PKEY='arbre-sumes-nadal-partida-v1',QKEY='arbre-sumes-nadal-cua-v1',TKEY='arbre-sumes-nadal-docent-v1';
+let party=null,pending=[],lastPos=null,rankTimer=null,projTimer=null,projCode=null,flushing=false;
+try{party=JSON.parse(localStorage.getItem(PKEY)||'null')}catch(e){party=null}
+try{pending=JSON.parse(localStorage.getItem(QKEY)||'[]')||[]}catch(e){pending=[]}
+const saveParty=()=>{try{party?localStorage.setItem(PKEY,JSON.stringify(party)):localStorage.removeItem(PKEY)}catch(e){}};
+const savePending=()=>{try{localStorage.setItem(QKEY,JSON.stringify(pending))}catch(e){}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const makeAlias=()=>`${rnd(NOMS)} ${rnd(ADJS)} ${10+Math.floor(Math.random()*90)}`;
+const newPid=()=>Array.from({length:16},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random()*36)]).join('');
+const ord=k=>k===1?'1r':k===2?'2n':k===3?'3r':k===4?'4t':k+'è';
+const hhmm=ms=>new Date(ms).toLocaleTimeString('ca-ES',{hour:'2-digit',minute:'2-digit'});
+const cleanCode=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const NET="No s'ha pogut connectar amb el rànquing. Comprova la connexió i torna-ho a provar.";
+const emsg=e=>e.net?NET:e.message;
+async function api(params,body){
+  const url=RANKING_URL+(params?'?'+new URLSearchParams(params):'');
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);let j;
+  try{const r=await fetch(url,body?{method:'POST',body:JSON.stringify(body),signal:ctl.signal}:{signal:ctl.signal});j=await r.json()}
+  catch(e){const er=new Error('net');er.net=true;throw er}
+  finally{clearTimeout(tm)}
+  if(!j||!j.ok)throw new Error((j&&j.error)||'El servidor del rànquing no ha respost bé.');
+  return j}
+function winRank(text,cls){const el=$('win-rank');el.hidden=!text;el.textContent=text||'';el.className='wrank'+(cls?' '+cls:'')}
+function updateRankBtn(){$('rank-btn').hidden=!RANKING_URL;$('rank-lbl').textContent=party?(lastPos?`Rànquing · ${ord(lastPos)}`:`Partida ${party.code}`):'Rànquing'}
+function renderBoard(ol,players){
+  ol.textContent='';
+  if(!players.length){const li=document.createElement('li');li.className='empty';li.textContent='Encara no hi ha cap arbre completat. Qui serà el primer?';ol.appendChild(li);return}
+  for(const p of players){const li=document.createElement('li');if(p.me)li.className='me';
+    const pos=document.createElement('span');pos.className='pos'+(p.rank<=3?' m'+p.rank:'');pos.textContent=p.rank;
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=p.alias+(p.me?' (tu)':'');
+    const tr=document.createElement('span');tr.className='tr';tr.textContent=`${p.trees} ${plural(p.trees,'arbre','arbres')}`;
+    const pt=document.createElement('b');pt.className='pt';pt.textContent=p.points;
+    li.append(pos,nm,tr,pt);ol.appendChild(li)}}
+async function flush(){
+  if(flushing||!pending.length||!RANKING_URL)return;flushing=true;
+  try{while(pending.length){const e=pending[0];let r=null,err=null;
+      try{r=await api(null,Object.assign({a:'submit'},e))}catch(x){err=x}
+      const here=P&&code()===e.tree&&won;
+      if(err&&err.net){if(here)winRank("Sense connexió: la puntuació s'enviarà sola tan aviat com es pugui.",'e');break}
+      pending.shift();savePending();
+      if(here){if(err)winRank("No s'ha pogut afegir al rànquing: "+err.message,'e');
+        else if(r.duplicate)winRank('Aquest arbre ja comptava a la partida.');
+        else winRank(`+${r.points} punts a la partida ${r.code}! Ara ets ${ord(r.myRank)} de ${r.total}.`)}
+      if(r){lastPos=r.myRank;updateRankBtn()}}}
+  finally{flushing=false}}
+function openJoin(){$('join-alias').textContent=makeAlias();$('join-err').textContent='';$('join-code').value='';openOv('join');setTimeout(()=>$('join-code').focus(),30)}
+async function doJoin(){
+  const c=cleanCode($('join-code').value),er=$('join-err');
+  if(c.length!==5){er.textContent='El codi té 5 caràcters.';return}
+  $('join-go').disabled=true;er.textContent='';
+  try{const r=await api({a:'join',p:c});
+    if(!r.open){er.textContent='Aquesta partida ja està tancada.';return}
+    party={code:r.code,name:r.name||'',alias:$('join-alias').textContent,pid:newPid()};lastPos=null;saveParty();updateRankBtn();
+    $('join').hidden=true;openRank()}
+  catch(e){er.textContent=emsg(e)}
+  finally{$('join-go').disabled=false}}
+async function loadRank(){
+  if(!party)return;
+  try{const r=await api({a:'rank',p:party.code,me:party.pid});$('rank-err').textContent='';
+    renderBoard($('board'),r.players);lastPos=r.myRank;updateRankBtn();
+    $('rank-sub').textContent=`Partida ${r.code}${r.name?' · '+r.name:''}${r.open?'':' (tancada)'}. Ets ${party.alias}`+(r.myRank?`: ${ord(r.myRank)} de ${r.total} amb ${r.myPoints} punts.`:'. Completa un arbre per sortir al rànquing!')}
+  catch(e){$('rank-err').textContent=emsg(e)}}
+function openRank(){$('rank-sub').textContent=`Partida ${party.code} · Ets ${party.alias}`;$('board').textContent='';$('rank-err').textContent='';
+  if($('rank').hidden)openOv('rank');flush();loadRank();clearInterval(rankTimer);rankTimer=setInterval(loadRank,15000)}
+$('rank-btn').addEventListener('click',()=>party?openRank():openJoin());
+$('join-re').addEventListener('click',()=>{$('join-alias').textContent=makeAlias()});
+$('join-go').addEventListener('click',doJoin);
+$('join-code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doJoin()}});
+$('join-x').addEventListener('click',()=>closeOv('join'));
+$('rank-x').addEventListener('click',()=>closeOv('rank'));
+$('rank-up').addEventListener('click',loadRank);
+for(const id of ['join','rank'])$(id).addEventListener('click',e=>{if(e.target===e.currentTarget)closeOv(id)});
+let leaveT=null;
+$('leave').addEventListener('click',e=>{const b=e.currentTarget;
+  if(!leaveT){b.textContent='Segur? Torna a clicar';leaveT=setTimeout(()=>{b.textContent='Surt de la partida';leaveT=null},3000);return}
+  clearTimeout(leaveT);leaveT=null;b.textContent='Surt de la partida';party=null;lastPos=null;saveParty();updateRankBtn();closeOv('rank')});
+// Docent: crear i projectar
+async function loadProj(){
+  try{const r=await api({a:'rank',p:projCode});$('proj-err').textContent='';renderBoard($('proj-board'),r.players);
+    $('proj-name').textContent=r.name||'';$('proj-time').textContent=r.open?`Accepta punts fins a les ${hhmm(r.closes)}.`:'Partida tancada.'}
+  catch(e){$('proj-err').textContent=emsg(e)}}
+function openProj(c){projCode=c;$('proj-code').textContent=c;$('proj-board').textContent='';$('proj-name').textContent='';$('proj-time').textContent='';
+  $('teach').hidden=true;$('proj').hidden=false;$('proj-x').focus();loadProj();clearInterval(projTimer);projTimer=setInterval(loadProj,8000)}
+function closeProj(){$('proj').hidden=true;clearInterval(projTimer)}
+$('proj-x').addEventListener('click',closeProj);
+$('part-new').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;$('part-err').textContent='';
+  try{const r=await api(null,{a:'create',name:$('part-name').value});try{localStorage.setItem(TKEY,r.code)}catch(x){}$('part-code').value=r.code;openProj(r.code)}
+  catch(x){$('part-err').textContent=emsg(x)}finally{b.disabled=false}});
+$('part-show').addEventListener('click',()=>{const c=cleanCode($('part-code').value);if(c.length!==5){$('part-err').textContent='El codi té 5 caràcters.';return}openProj(c)});
+if(RANKING_URL){$('part-off').hidden=true;$('part-on').hidden=false;try{$('part-code').value=localStorage.getItem(TKEY)||''}catch(e){}}
+updateRankBtn();flush();setInterval(flush,30000);
 
 // ---------- Neu ----------
 {const sn=$('snow');let h='';for(let i=0;i<28;i++){const z=(2+Math.random()*4).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z}px;height:${z}px;--dx:${Math.round(Math.random()*60-30)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s"></i>`}sn.innerHTML=h}
